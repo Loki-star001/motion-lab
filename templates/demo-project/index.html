@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=1920, initial-scale=1">
+  <title>Motion Lab 示例工程</title>
+  <style>
+    @font-face {
+      font-family: "Noto Sans SC VF";
+      src: url("./vendor/NotoSansSC-VF.ttf") format("truetype");
+      font-weight: 100 900;
+      font-display: swap;
+    }
+
+    :root {
+      --bg-base: #F7F5F0;
+      --glow-color: #F4C27A;
+      --glow-opacity: 0.3;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      background: var(--bg-base);
+      font-family: "Noto Sans SC VF", "PingFang SC", "Microsoft YaHei", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    [data-composition-id="main"] {
+      position: relative;
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      background: var(--bg-base);
+    }
+
+    .ml-bg {
+      position: absolute;
+      inset: 0;
+      background: var(--bg-base);
+      overflow: hidden;
+    }
+
+    .ml-bg-image {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: none;
+    }
+
+    .ml-bg-scrim {
+      position: absolute;
+      inset: 0;
+      display: none;
+      pointer-events: none;
+    }
+
+    .ml-glow-orb {
+      position: absolute;
+      left: 50%;
+      top: 46%;
+      width: 1480px;
+      height: 920px;
+      margin-left: -740px;
+      margin-top: -460px;
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--glow-color) 0%, rgba(244, 194, 122, 0) 68%);
+      opacity: var(--glow-opacity);
+      pointer-events: none;
+    }
+
+    .ml-scene {
+      position: absolute;
+      inset: 0;
+    }
+
+    #scene-demo {
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    [data-ml-id] {
+      cursor: move;
+      user-select: none;
+    }
+
+    [data-ml-id="global-bg"] {
+      cursor: default;
+    }
+
+    .hero-block {
+      position: absolute;
+      left: 160px;
+      top: 330px;
+      width: 1600px;
+      text-align: center;
+    }
+
+    .hero-eyebrow {
+      font-size: 30px;
+      font-weight: 560;
+      letter-spacing: 0.16em;
+      color: #C96442;
+      margin-bottom: 34px;
+    }
+
+    .hero-line1 {
+      font-size: 108px;
+      font-weight: 760;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      color: #1A1915;
+    }
+
+    .hero-line2 {
+      margin-top: 24px;
+      font-size: 56px;
+      font-weight: 480;
+      line-height: 1.3;
+      color: #5C5950;
+    }
+
+    .hero-sliver {
+      margin: 44px auto 0;
+      width: 120px;
+      height: 4px;
+      border-radius: 2px;
+      background: linear-gradient(90deg, #C96442 0%, #EB824A 70%, rgba(235, 130, 74, 0.2) 100%);
+    }
+
+    .demo-heading {
+      position: absolute;
+      left: 50%;
+      top: 170px;
+      transform: translateX(-50%);
+      width: 1480px;
+      text-align: center;
+      color: #1A1915;
+    }
+
+    .demo-line1 {
+      font-size: 86px;
+      font-weight: 720;
+      line-height: 1.25;
+    }
+
+    .demo-line2 {
+      margin-top: 18px;
+      font-size: 40px;
+      font-weight: 460;
+      color: #5C5950;
+    }
+
+    .prompt-bar {
+      position: absolute;
+      left: 50%;
+      top: 560px;
+      transform: translateX(-50%);
+      width: 1240px;
+      text-align: center;
+    }
+
+    .prompt-label {
+      font-size: 30px;
+      font-weight: 500;
+      color: #5C5950;
+      margin-bottom: 24px;
+    }
+
+    .prompt-shell {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      padding: 20px 24px;
+      background: #FFFFFF;
+      border-radius: 18px;
+      border: 1px solid rgba(26, 25, 21, 0.08);
+      box-shadow: 0 24px 60px rgba(26, 25, 21, 0.11), 0 4px 14px rgba(26, 25, 21, 0.05);
+    }
+
+    .prompt-box {
+      flex: 1;
+      height: 82px;
+      padding: 0 26px;
+      display: flex;
+      align-items: center;
+      background: #F5F3EC;
+      border: 1px solid #E4E0D5;
+      border-radius: 12px;
+      font-size: 36px;
+      font-weight: 480;
+      color: #1A1915;
+      text-align: left;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+
+    .prompt-caret {
+      display: inline-block;
+      width: 3px;
+      height: 42px;
+      margin-left: 4px;
+      background: #C96442;
+      opacity: 0;
+    }
+
+    .prompt-btn {
+      height: 82px;
+      padding: 0 38px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 12px;
+      background: #C96442;
+      color: #FAF9F5;
+      font-size: 32px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .ml-subtitle {
+      position: absolute;
+      left: 50%;
+      top: 970px;
+      transform: translateX(-50%);
+      max-width: 1700px;
+      text-align: center;
+      white-space: nowrap;
+      font-size: 40px;
+      font-weight: 620;
+      letter-spacing: 0.02em;
+      color: #FFFFFF;
+      --sub-stroke: #1A1915;
+      -webkit-text-stroke: 6px var(--sub-stroke);
+      paint-order: stroke fill;
+      text-shadow: 0 4px 12px rgba(18, 22, 28, 0.34);
+    }
+  </style>
+  <script src="./vendor/gsap.min.js"></script>
+</head>
+<body>
+  <main data-composition-id="main" data-ml-managed="true" data-start="0" data-width="1920" data-height="1080" data-fps="30" data-duration="6">
+    <div
+      class="ml-bg"
+      data-ml-id="global-bg"
+      data-ml-var="--bg-base:bgBase; --glow-color:glowColor; --glow-opacity:glowOpacity"
+    >
+      <img class="ml-bg-image" alt="自定义背景" data-ml-show="mode=image" data-ml-attr="src:imageSrc" data-ml-blur="imageBlur">
+      <div class="ml-bg-scrim" data-ml-show="mode=image" data-ml-style="background:rgba(17,17,16,{imageDim})"></div>
+      <div class="ml-glow-orb" data-ml-show="mode!=image"></div>
+    </div>
+
+    <div class="ml-scene" id="scene-intro">
+      <div class="hero-block" data-ml-id="hero-title">
+        <div class="hero-eyebrow" data-ml-stagger data-ml-text="eyebrow" data-ml-style="color:accentColor">MOTION LAB</div>
+        <div class="hero-line1" data-ml-stagger data-ml-text="line1" data-ml-style="fontSize:fontSize|px; color:inkColor">源码驱动，实时精修</div>
+        <div class="hero-line2" data-ml-stagger data-ml-text="line2" data-ml-style="fontSize:fontSize*0.52|px; color:subInkColor">拖入任意 HTML / GSAP 工程或本地成片</div>
+        <div class="hero-sliver" data-ml-stagger></div>
+      </div>
+
+      <div
+        class="ml-subtitle"
+        data-ml-id="intro-subtitle"
+        data-ml-text="text"
+        data-ml-style="fontSize:fontSize|px; color:textColor"
+      >直接点击画布元素即可拖拽排版、精修文案与导出成片。</div>
+    </div>
+
+    <div class="ml-scene" id="scene-demo">
+      <div class="demo-heading" data-ml-id="demo-heading" data-ml-style="color:inkColor">
+        <div class="demo-line1" data-ml-stagger data-ml-text="line1" data-ml-style="fontSize:fontSize|px">AI 生成结构，人工打磨细节</div>
+        <div class="demo-line2" data-ml-stagger data-ml-text="line2" data-ml-style="color:subInkColor">选中组件自动同步上下文，与外部 Agent 无缝协作</div>
+      </div>
+
+      <div class="prompt-bar" data-ml-id="demo-prompt">
+        <div class="prompt-label" data-ml-text="label">Agent 协同指令</div>
+        <div class="prompt-shell">
+          <div class="prompt-box">
+            <span data-ml-typing="question" data-ml-style="color:textColor"></span><span class="prompt-caret" data-ml-caret></span>
+          </div>
+          <div class="prompt-btn" data-ml-submit data-ml-text="buttonText" data-ml-style="backgroundColor:buttonColor">执行</div>
+        </div>
+      </div>
+    </div>
+  </main>
+  <script src="./motion-lab-runtime.js"></script>
+</body>
+</html>

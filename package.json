@@ -1,0 +1,102 @@
+{
+  "name": "motion-lab",
+  "version": "0.1.0",
+  "description": "Source-driven AI Motion Workbench",
+  "private": true,
+  "type": "module",
+  "main": "electron/main.mjs",
+  "scripts": {
+    "dev": "node server/index.mjs",
+    "dev:ui": "vite",
+    "web": "vite build && node server/index.mjs --open",
+    "start": "node server/index.mjs --open",
+    "build": "vite build",
+    "electron:dev": "electron .",
+    "build:exe": "vite build && node scripts/build-exe.mjs",
+    "lint:video": "npx hyperframes lint project",
+    "render:video": "npx hyperframes render project --output renders/export.mp4"
+  },
+  "dependencies": {
+    "chokidar": "^4.0.3",
+    "express": "^5.1.0",
+    "gsap": "^3.15.1",
+    "hyperframes": "^0.10.67",
+    "lucide-react": "^0.511.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "ws": "^8.18.2"
+  },
+  "devDependencies": {
+    "@types/react": "^19.1.10",
+    "@types/react-dom": "^19.1.5",
+    "@vitejs/plugin-react": "^4.5.2",
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0",
+    "typescript": "^5.8.3",
+    "vite": "^6.3.5"
+  },
+  "build": {
+    "appId": "com.motionlab.workbench",
+    "productName": "Motion Lab",
+    "electronDist": "node_modules/electron/dist",
+    "asar": false,
+    "directories": {
+      "output": "dist-exe",
+      "buildResources": "build-resources"
+    },
+    "files": [
+      "dist/**/*",
+      "!dist/fonts/**/*",
+      "electron/**/*",
+      "server/**/*",
+      "package.json",
+      "MOTION_LAB_PROTOCOL.md",
+      "!project/**/*",
+      "!renders/**/*",
+      "!src/**/*",
+      "!public/**/*",
+      "!templates/**/*",
+      "!build-resources/**/*",
+      "!.motion-lab-data/**/*",
+      "!dist-exe/**/*"
+    ],
+    "extraResources": [
+      {
+        "from": "build-resources/bin",
+        "to": "bin"
+      },
+      {
+        "from": "build-resources/chrome-headless-shell",
+        "to": "chrome-headless-shell"
+      },
+      {
+        "from": "build-resources/icon.ico",
+        "to": "icon.ico"
+      },
+      {
+        "from": "templates",
+        "to": "templates"
+      },
+      {
+        "from": "public/fonts/NotoSansSC-VF.ttf",
+        "to": "fonts/NotoSansSC-VF.ttf"
+      },
+      {
+        "from": "node_modules/gsap/dist/gsap.min.js",
+        "to": "vendor/gsap.min.js"
+      }
+    ],
+    "win": {
+      "icon": "build-resources/icon.ico",
+      "target": [
+        {
+          "target": "dir",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "signExecutable": false
+    }
+  }
+}

@@ -1,0 +1,68 @@
+name: Release Windows Portable EXE
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag name (e.g. v0.1.0)"
+        required: true
+        default: "v0.1.0"
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows-portable:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build Windows portable directory
+        run: npm run build:exe
+
+      - name: Package portable ZIP with usage guide
+        shell: pwsh
+        run: |
+          $tag = if ("${{ github.ref_type }}" -eq "tag") { "${{ github.ref_name }}" } else { "${{ inputs.tag }}" }
+          $stageName = "Motion-Lab-$tag-win-x64-lite"
+          $stageDir = Join-Path $env:RUNNER_TEMP $stageName
+          $zipPath = Join-Path $PWD "$stageName.zip"
+          if (Test-Path $stageDir) { Remove-Item $stageDir -Recurse -Force }
+          Copy-Item "dist-exe/win-unpacked" $stageDir -Recurse
+          @"
+          Motion Lab ($tag) - Windows 便携版使用说明
+          ========================================
+
+          1. 解压整个文件夹到任意本地路径（不要直接在压缩包内双击运行）。
+          2. 双击运行 "Motion Lab.exe" 即可进入项目首页。
+          3. 上手方式：
+             - 新建项目：点击首页「新建项目」直接开始体验示例动效。
+             - 导入工程：直接拖入本地工程目录、HTML 文件或 MP4，或点击「粘贴代码」加载任意 HTML / GSAP。
+             - 快捷键与 AI 协同指南：点击右上角 "?" 图标（或按键盘 "?" 键）查看完整说明并一键复制 Agent 提示词。
+             - 导出 MP4：点击右上角「导出」或按 Ctrl+E（本构建未内嵌 FFmpeg/Chrome 时将自动调用本机已安装版本）。
+          "@ | Set-Content -Path (Join-Path $stageDir "使用说明.txt") -Encoding UTF8
+          Compress-Archive -Path $stageDir -DestinationPath $zipPath -Force
+          "ZIP_PATH=$zipPath" >> $env:GITHUB_OUTPUT
+          "RELEASE_TAG=$tag" >> $env:GITHUB_OUTPUT
+        id: pkg
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.pkg.outputs.RELEASE_TAG }}
+          name: Motion Lab ${{ steps.pkg.outputs.RELEASE_TAG }}
+          generate_release_notes: true
+          files: ${{ steps.pkg.outputs.ZIP_PATH }}

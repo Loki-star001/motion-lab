@@ -1,0 +1,204 @@
+{
+  "version": 1,
+  "project": {
+    "name": "Motion Lab 示例工程",
+    "compositionId": "main",
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "duration": 6,
+    "mediaPlayback": false
+  },
+  "background": {
+    "id": "global-bg",
+    "label": "全局背景",
+    "kind": "background",
+    "file": "index.html",
+    "line": 175,
+    "params": {
+      "mode": "procedural",
+      "bgBase": "#F7F5F0",
+      "glowColor": "#F4C27A",
+      "glowOpacity": 0.3,
+      "imageSrc": "",
+      "imageBlur": 0,
+      "imageDim": 0
+    },
+    "schema": [
+      {
+        "key": "mode",
+        "label": "背景模式",
+        "type": "segment",
+        "group": "来源",
+        "options": [
+          { "value": "procedural", "label": "本地微光" },
+          { "value": "image", "label": "上传图片" }
+        ]
+      },
+      { "key": "bgBase", "label": "底色", "type": "color", "group": "配色", "half": true, "when": { "key": "mode", "equals": "procedural" } },
+      { "key": "glowColor", "label": "微光色", "type": "color", "group": "配色", "half": true, "when": { "key": "mode", "equals": "procedural" } },
+      { "key": "glowOpacity", "label": "微光强度", "type": "range", "group": "配色", "min": 0, "max": 0.65, "step": 0.02, "when": { "key": "mode", "equals": "procedural" } },
+      { "key": "imageSrc", "label": "选择背景图片", "type": "upload", "group": "图片", "when": { "key": "mode", "equals": "image" } },
+      { "key": "imageBlur", "label": "背景模糊 (px)", "type": "range", "group": "图片", "min": 0, "max": 40, "step": 1, "when": { "key": "mode", "equals": "image" } },
+      { "key": "imageDim", "label": "暗角压暗", "type": "range", "group": "图片", "min": 0, "max": 0.7, "step": 0.02, "when": { "key": "mode", "equals": "image" } }
+    ]
+  },
+  "scenes": [
+    { "id": "scene-intro", "label": "开场展示", "start": 0, "duration": 2.8 },
+    { "id": "scene-demo", "label": "协同演示", "start": 2.8, "duration": 3.2 }
+  ],
+  "components": [
+    {
+      "id": "hero-title",
+      "sceneId": "scene-intro",
+      "label": "主标题",
+      "kind": "text",
+      "file": "index.html",
+      "line": 185,
+      "start": 0.05,
+      "duration": 2.65,
+      "params": {
+        "eyebrow": "MOTION LAB",
+        "line1": "源码驱动，【实时精修】",
+        "line2": "拖入任意 HTML / GSAP 工程或本地成片",
+        "fontSize": 104,
+        "x": 160,
+        "y": 310,
+        "inkColor": "#1A1915",
+        "accentColor": "#C96442",
+        "subInkColor": "#5C5950",
+        "enter": "slide-up",
+        "exit": "fade",
+        "enterDur": 0.45,
+        "lineStagger": 0.14
+      },
+      "schema": [
+        { "key": "eyebrow", "label": "眉标", "type": "text", "group": "文案" },
+        { "key": "line1", "label": "主行（【】包裹高亮）", "type": "text", "group": "文案" },
+        { "key": "line2", "label": "副行", "type": "text", "group": "文案" },
+        { "key": "fontSize", "label": "字号 (px)", "type": "range", "group": "版式", "min": 48, "max": 140, "step": 2 },
+        { "key": "x", "label": "X", "type": "number", "group": "版式", "half": true },
+        { "key": "y", "label": "Y", "type": "number", "group": "版式", "half": true },
+        { "key": "inkColor", "label": "主色", "type": "color", "group": "配色", "half": true },
+        { "key": "accentColor", "label": "强调色", "type": "color", "group": "配色", "half": true },
+        { "key": "subInkColor", "label": "副行色", "type": "color", "group": "配色", "half": true },
+        {
+          "key": "enter",
+          "label": "出现动效",
+          "type": "select",
+          "group": "动效",
+          "half": true,
+          "options": [
+            { "value": "slide-up", "label": "上浮淡入" },
+            { "value": "fade", "label": "柔化淡入" },
+            { "value": "scale-in", "label": "轻缩入场" },
+            { "value": "none", "label": "直接出现" }
+          ]
+        },
+        {
+          "key": "exit",
+          "label": "消失动效",
+          "type": "select",
+          "group": "动效",
+          "half": true,
+          "options": [
+            { "value": "fade", "label": "柔化淡出" },
+            { "value": "slide-down", "label": "下沉淡出" },
+            { "value": "none", "label": "硬切消失" }
+          ]
+        },
+        { "key": "lineStagger", "label": "行间错峰 (s)", "type": "number", "group": "动效", "half": true, "min": 0, "max": 0.6, "step": 0.02 }
+      ]
+    },
+    {
+      "id": "intro-subtitle",
+      "sceneId": "scene-intro",
+      "label": "底部字幕",
+      "kind": "subtitle",
+      "file": "index.html",
+      "line": 192,
+      "start": 0.15,
+      "duration": 2.45,
+      "params": {
+        "text": "直接点击画布元素即可拖拽排版、精修文案与导出成片。",
+        "fontSize": 40,
+        "y": 965,
+        "textColor": "#FFFFFF",
+        "strokeColor": "#1A1915",
+        "accentColor": "#EB824A",
+        "enter": "fade",
+        "exit": "fade"
+      },
+      "schema": [
+        { "key": "text", "label": "字幕文案（支持【高亮】）", "type": "text", "group": "文案" },
+        { "key": "fontSize", "label": "字号 (px)", "type": "range", "group": "版式", "min": 28, "max": 64, "step": 1 },
+        { "key": "y", "label": "垂直位置 Y", "type": "number", "group": "版式" },
+        { "key": "textColor", "label": "字色", "type": "color", "group": "配色", "half": true },
+        { "key": "strokeColor", "label": "描边色", "type": "color", "group": "配色", "half": true }
+      ]
+    },
+    {
+      "id": "demo-heading",
+      "sceneId": "scene-demo",
+      "label": "演示标题",
+      "kind": "text",
+      "file": "index.html",
+      "line": 201,
+      "start": 2.86,
+      "duration": 3.05,
+      "params": {
+        "line1": "AI 生成结构，人工打磨【细节】",
+        "line2": "选中组件自动同步上下文，与外部 Agent 无缝协作",
+        "fontSize": 84,
+        "y": 170,
+        "inkColor": "#1A1915",
+        "subInkColor": "#5C5950",
+        "accentColor": "#C96442",
+        "enter": "slide-up",
+        "exit": "fade",
+        "lineStagger": 0.12
+      },
+      "schema": [
+        { "key": "line1", "label": "主行（【】包裹高亮）", "type": "text", "group": "文案" },
+        { "key": "line2", "label": "说明行", "type": "text", "group": "文案" },
+        { "key": "fontSize", "label": "字号 (px)", "type": "range", "group": "版式", "min": 48, "max": 120, "step": 2 },
+        { "key": "y", "label": "垂直位置 Y", "type": "number", "group": "版式" },
+        { "key": "inkColor", "label": "主色", "type": "color", "group": "配色", "half": true },
+        { "key": "accentColor", "label": "强调色", "type": "color", "group": "配色", "half": true }
+      ]
+    },
+    {
+      "id": "demo-prompt",
+      "sceneId": "scene-demo",
+      "label": "协同输入框",
+      "kind": "interactive",
+      "file": "index.html",
+      "line": 206,
+      "start": 2.95,
+      "duration": 2.95,
+      "params": {
+        "label": "Agent 协同指令",
+        "question": "把当前选中的标题加上弹性入场动效",
+        "buttonText": "执行",
+        "y": 540,
+        "width": 1240,
+        "typingSpeed": 8,
+        "textColor": "#1A1915",
+        "buttonColor": "#C96442",
+        "enter": "slide-up",
+        "exit": "fade"
+      },
+      "schema": [
+        { "key": "label", "label": "标签", "type": "text", "group": "文案" },
+        { "key": "question", "label": "打字内容", "type": "text", "group": "文案" },
+        { "key": "buttonText", "label": "按钮文案", "type": "text", "group": "文案" },
+        { "key": "y", "label": "垂直位置 Y", "type": "number", "group": "版式" },
+        { "key": "width", "label": "宽度 (px)", "type": "range", "group": "版式", "min": 820, "max": 1640, "step": 20 },
+        { "key": "typingSpeed", "label": "打字速度 (字/秒)", "type": "range", "group": "动效", "min": 2, "max": 16, "step": 0.5 },
+        { "key": "textColor", "label": "输入字色", "type": "color", "group": "配色", "half": true },
+        { "key": "buttonColor", "label": "按钮色", "type": "color", "group": "配色", "half": true }
+      ]
+    }
+  ],
+  "audio": []
+}

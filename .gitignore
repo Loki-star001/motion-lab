@@ -1,0 +1,28 @@
+# Dependencies & build artifacts
+node_modules/
+dist/
+dist-exe/
+
+# Runtime workspace, logs & exported videos
+.motion-lab-data/
+.motion-lab/
+.hyperframes/
+renders/
+*.log
+
+# Heavy offline binaries & optional large font (supplied locally for portable EXE builds)
+build-resources/bin/
+build-resources/chrome-headless-shell/
+public/fonts/*.ttf
+public/fonts/*.otf
+
+# Local private working projects (use templates/demo-project for built-in sample)
+project/
+examples/
+
+# OS & editor junk
+.DS_Store
+Thumbs.db
+*.tmp
+.vscode/
+.idea/
